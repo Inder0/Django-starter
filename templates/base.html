@@ -79,15 +79,15 @@
         }
 
         .alert-success{
-            @apply bg-green-600 text-white px-4 py-3 rounded-lg mb-4;
+            @apply bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 rounded-xl mb-4;
         }
 
         .alert-error{
-            @apply bg-red-600 text-white px-4 py-3 rounded-lg mb-4;
+            @apply bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-xl mb-4;
         }
 
         .alert-warning{
-            @apply bg-yellow-500 text-black px-4 py-3 rounded-lg mb-4;
+            @apply bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 px-4 py-3 rounded-xl mb-4;
         }
 
     </style>
@@ -120,13 +120,13 @@
                             Profile
                         </a>
 
-                        <a href="" class="button-secondary">
+                        <a href="{% url 'account_logout' %}" onclick="return confirm('Are you sure you want to logout?')" class="button-secondary">
                             Logout
                         </a>
 
                     {% else %}
 
-                        <a href="" class="navlink">
+                        <a href="{% url 'account_login' %}" class="navlink">
                             Login
                         </a>
 

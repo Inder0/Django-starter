@@ -10,17 +10,24 @@
         {% if profile.info %}
         <div class="py-3">{{ profile.info|linebreaksbr }}</div>
         {% endif %}
-
+        {% if request.user == profile.user %}
+        <div class="space-x-3 mt-4">
         <button
-            class="button mt-6"
+            class="button mt-6 mb-12 !bg-yellow-200 !text-black"
             hx-get="{% url 'profile-edit' %}"
             hx-target="#edit-profile-container"
             hx-swap="innerHTML">
             Edit Profile
         </button>
+        <a href="{% url 'profile' %}" class="button-secondary mt-6 mb-12">
+            Account Settings
+        </a>
+
+        </div>
         
-    <div id="edit-profile-container"></div> 
-    </div>
+        <div id="edit-profile-container"></div> 
+        </div>
+        {% endif %}
 </div>
 
 

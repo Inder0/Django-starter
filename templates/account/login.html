@@ -10,7 +10,7 @@
     </h1>
     </div>
     <div>
-    <form method="POST" class="space-y-6">
+    <form method="POST" class="space-y-4">
 
         {% csrf_token %}
 
@@ -46,9 +46,11 @@
             Login
         </button>
         <p>Don't have an account? <a href="{% url 'account_signup' %}" class="text-blue-500 hover:underline">Sign up</a></p>
-    </div>
+        <p class="text-center"><a href="{% url 'password_reset' %}" class="text-blue-500  hover:underline">Forgot your password?</a></p>
+    
 
     </form>
+    </div>
     <a href="{% provider_login_url 'google' %}" 
         class="w-full flex items-center mt-3 justify-center gap-3 bg-white text-black py-3 rounded-xl font-semibold hover:bg-gray-200 transition">
         <svg class="w-5 h-5" viewBox="0 0 48 48">

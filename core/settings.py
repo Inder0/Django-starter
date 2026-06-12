@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-751a9bm7r_+0$0us%87@-#2jap_zgoxefc=3w*6-@&fjodo%_i
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -36,8 +36,11 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'django.contrib.sites',
     'django.contrib.staticfiles',
     'django_cleanup.apps.CleanupConfig',
+    'django_htmx',
+    'widget_tweaks',
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
@@ -138,6 +141,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 ACCOUNT_LOGOUT_ON_GET = True
 ACCOUNT_LOGIN_ON_GET = True
 SOCIALACCOUNT_LOGIN_ON_GET = True
+ACCOUNT_CONFIRM_EMAIL_ON_GET = True
 
 LOGIN_REDIRECT_URL = '/'
 ACCOUNT_LOGIN_METHODS = {"username", "email"}
@@ -147,5 +151,7 @@ ACCOUNT_FORMS = {
     "login": "users.forms.CustomLoginForm",
     'signup': "users.forms.CustomSignupForm",
 }
+
+SITE_ID = 1
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
